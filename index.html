@@ -104,6 +104,72 @@ const Portfolio = () => {
       heroImage: "bestshot-logo.png"
     },
     {
+      title: "Attack of the Toys!",
+      company: "Quiver Games",
+      role: "Technical Designer",
+      period: "June 2024 – August 2024",
+      tech: ["Unity", "C#", "FMOD", "WebGL"],
+      highlights: [
+        "Implemented FPS gameplay with hitscan and projectile weapons",
+        "Designed 3 enemy types and 3 tower types with unique interactions",
+        "Created UI systems and managed WebGL builds"
+      ],
+      type: "Technical Design",
+      link: "https://blackstar-2015.itch.io/attack-of-the-toys",
+      linkLabel: "Play on itch.io",
+      description: "A tower defense FPS hybrid where players defend against waves of toy enemies.",
+      detailedContributions: [
+        "Implemented core FPS gameplay features including hitscan and projectile weapons with charge/cooldown mechanics",
+        "Designed and balanced three distinct enemy types with unique behaviors and attack patterns",
+        "Created three tower types with complementary mechanics and strategic interactions",
+        "Designed and scripted complete UI system including HUD, tooltips, and menu flows",
+        "Managed Unity project structure, scenes, prefabs, and WebGL export for multi-platform builds",
+        "Integrated FMOD audio assets for dynamic game audio implementation",
+        "Used Git feature branches and merge workflows for team collaboration"
+      ],
+      heroImage: "https://i.imgur.com/Xs1dUpk.png",
+      gallery: [
+        "https://i.imgur.com/HNSjE2R.png",
+        "https://i.imgur.com/D0Wv7Dz.png",
+        "https://i.imgur.com/VQcXNde.png",
+        "https://i.imgur.com/HcE654E.png",
+        "https://i.imgur.com/9ZLEIF7.png"
+      ]
+    },
+    {
+      title: "Three Curse Meal",
+      company: "Fever Dreams",
+      role: "Technical Designer/AI Programmer",
+      period: "January 2022 – April 2022",
+      tech: ["Unity", "C#", "NavMesh", "FMOD", "Git"],
+      highlights: [
+        "Implemented complex AI systems for multiple enemy types",
+        "Developed multi-room dungeon levels with lighting and encounters",
+        "Built gameplay systems including loot, traps, and checkpoints"
+      ],
+      type: "AI & Level Design",
+      link: "https://blackstar-2015.itch.io/three-curse-meal",
+      linkLabel: "Play on itch.io",
+      description: "A dungeon crawler action game featuring dynamic AI enemies and challenging multi-room encounters.",
+      detailedContributions: [
+        "Implemented complex AI systems for melee, ranged, and suicide enemy types with pathfinding and attack logic",
+        "Developed stagger/knockback systems, detection mechanics, and respawn behavior for enemies",
+        "Created large multi-room dungeon levels including whiteboxing, set dressing, and prop placement",
+        "Designed and scripted encounter systems, lighting setups, and collider configurations",
+        "Solved persistent NavMesh issues by rebuilding meshes, adding obstacles, and enforcing room boundaries",
+        "Built gameplay systems: loot chests, traps, breakable floors, checkpoints, and respawn logic",
+        "Integrated FMOD audio events for enemies and gameplay, resolving build-level audio bugs",
+        "Reworked combat animations, transitions, and state machines to improve responsiveness"
+      ],
+      heroImage: "https://i.imgur.com/jmFxItX.png",
+      gallery: [
+        "https://i.imgur.com/0hk45Py.png",
+        "https://i.imgur.com/PpfggG2.png",
+        "https://i.imgur.com/f7xtals.png",
+        "https://i.imgur.com/Fr0aGVD.png"
+      ]
+    },
+    {
       title: "Enders Gate",
       company: "5head Games",
       role: "Programmer/Technical QA",
@@ -233,6 +299,55 @@ const Portfolio = () => {
     "Workflow": ["Prototyping", "Design Documentation", "Technical QA", "Source Control", "Problem Solving"]
   };
 
+  const professionalProjects = projects.filter(p => ["BestShot.io", "Enders Gate"].includes(p.title));
+  const teamProjects = projects.filter(p => ["Attack of the Toys!", "Three Curse Meal"].includes(p.title));
+
+  const renderProjectCard = (project, index) => (
+    <div
+      key={project.title}
+      onClick={() => openModal(project)}
+      className="bg-slate-800/50 backdrop-blur rounded-xl p-6 border border-purple-500/20 hover:border-purple-500/40 transition-all hover:transform hover:scale-[1.02] cursor-pointer"
+    >
+      <div className="flex justify-between items-start mb-4">
+        <div>
+          <h4 className="text-2xl font-bold text-purple-400 mb-1">{project.title}</h4>
+          <p className="text-gray-400">{project.company}</p>
+        </div>
+        <span className="text-xs bg-purple-600 px-3 py-1 rounded-full">{project.type}</span>
+      </div>
+      <p className="text-sm text-gray-500 mb-4">{project.role} • {project.period}</p>
+      <div className="flex flex-wrap gap-2 mb-4">
+        {project.tech.map((tech, i) => (
+          <span key={i} className="text-xs bg-slate-700 px-3 py-1 rounded-full">{tech}</span>
+        ))}
+      </div>
+      <ul className="space-y-2">
+        {project.highlights.map((highlight, i) => (
+          <li key={i} className="text-sm text-gray-300 flex items-start">
+            <span className="text-purple-400 mr-2">▹</span>
+            <span>{highlight}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 flex gap-3">
+        {project.link && (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300"
+          >
+            {project.linkLabel || "View project"} <ExternalLinkIcon size={14} />
+          </a>
+        )}
+        <button onClick={() => openModal(project)} className="text-sm text-purple-400 hover:text-purple-300">
+          View Details →
+        </button>
+      </div>
+    </div>
+  );
+
   const ScrollToSection = (sectionId) => {
     setActiveSection(sectionId);
     setMobileMenuOpen(false);
@@ -249,14 +364,14 @@ const Portfolio = () => {
             <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
               Pradeep Pillai
             </h1>
-            <div className="hidden md:flex gap-8">
-              {['home', 'about', 'projects', 'personal', 'skills', 'contact'].map((section) => (
+            <div className="hidden md:flex gap-5 lg:gap-8 text-sm lg:text-base">
+              {['home', 'about', 'projects', 'team', 'personal', 'skills', 'contact'].map((section) => (
                 <button
                   key={section}
                   onClick={() => ScrollToSection(section)}
                   className={`capitalize hover:text-purple-400 transition-colors ${activeSection === section ? 'text-purple-400' : ''}`}
                 >
-                  {section === 'personal' ? 'Game Jams' : section}
+                  {section === 'personal' ? 'Game Jams' : section === 'team' ? 'Team Projects' : section}
                 </button>
               ))}
             </div>
@@ -266,13 +381,13 @@ const Portfolio = () => {
           </div>
           {mobileMenuOpen && (
             <div className="md:hidden mt-4 pb-4 flex flex-col gap-4">
-              {['home', 'about', 'projects', 'personal', 'skills', 'contact'].map((section) => (
+              {['home', 'about', 'projects', 'team', 'personal', 'skills', 'contact'].map((section) => (
                 <button
                   key={section}
                   onClick={() => ScrollToSection(section)}
                   className="capitalize text-left hover:text-purple-400 transition-colors"
                 >
-                  {section === 'personal' ? 'Game Jams' : section}
+                  {section === 'personal' ? 'Game Jams' : section === 'team' ? 'Team Projects' : section}
                 </button>
               ))}
             </div>
@@ -335,109 +450,24 @@ const Portfolio = () => {
       <section id="projects" className="py-20 px-6 bg-slate-900/50">
         <div className="max-w-6xl mx-auto">
           <h3 className="text-4xl font-bold mb-12 text-center">Professional Projects</h3>
-
-          {/* Featured project (BestShot.io) - standalone, centered */}
-          <div className="max-w-2xl mx-auto mb-8">
-            {projects.slice(0, 1).map((project, index) => (
-              <div
-                key={index}
-                onClick={() => openModal(project)}
-                className="bg-slate-800/50 backdrop-blur rounded-xl p-6 border border-purple-500/20 hover:border-purple-500/40 transition-all hover:transform hover:scale-105 cursor-pointer"
-              >
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h4 className="text-2xl font-bold text-purple-400 mb-1">{project.title}</h4>
-                    <p className="text-gray-400">{project.company}</p>
-                  </div>
-                  <span className="text-xs bg-purple-600 px-3 py-1 rounded-full">{project.type}</span>
-                </div>
-                <p className="text-sm text-gray-500 mb-4">{project.role} • {project.period}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech, i) => (
-                    <span key={i} className="text-xs bg-slate-700 px-3 py-1 rounded-full">{tech}</span>
-                  ))}
-                </div>
-                <ul className="space-y-2">
-                  {project.highlights.map((highlight, i) => (
-                    <li key={i} className="text-sm text-gray-300 flex items-start">
-                      <span className="text-purple-400 mr-2">▹</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex gap-3">
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300"
-                    >
-                      {project.linkLabel || "View project"} <ExternalLinkIcon size={14} />
-                    </a>
-                  )}
-                  <button onClick={() => openModal(project)} className="text-sm text-purple-400 hover:text-purple-300">
-                    View Details →
-                  </button>
-                </div>
-              </div>
-            ))}
+          <div className="space-y-8">
+            {professionalProjects.map((project, index) => renderProjectCard(project, index))}
           </div>
+        </div>
+      </section>
 
-          {/* Remaining professional projects */}
-          <div className="grid md:grid-cols-3 gap-8">
-            {projects.slice(1).map((project, index) => (
-              <div
-                key={index}
-                onClick={() => openModal(project)}
-                className="bg-slate-800/50 backdrop-blur rounded-xl p-6 border border-purple-500/20 hover:border-purple-500/40 transition-all hover:transform hover:scale-105 cursor-pointer"
-              >
-                <div className="flex justify-between items-start mb-4">
-                  <div>
-                    <h4 className="text-2xl font-bold text-purple-400 mb-1">{project.title}</h4>
-                    <p className="text-gray-400">{project.company}</p>
-                  </div>
-                  <span className="text-xs bg-purple-600 px-3 py-1 rounded-full">{project.type}</span>
-                </div>
-                <p className="text-sm text-gray-500 mb-4">{project.role} • {project.period}</p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tech.map((tech, i) => (
-                    <span key={i} className="text-xs bg-slate-700 px-3 py-1 rounded-full">{tech}</span>
-                  ))}
-                </div>
-                <ul className="space-y-2">
-                  {project.highlights.map((highlight, i) => (
-                    <li key={i} className="text-sm text-gray-300 flex items-start">
-                      <span className="text-purple-400 mr-2">▹</span>
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex gap-3">
-                  {project.link && (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-2 text-sm text-purple-400 hover:text-purple-300"
-                    >
-                      {project.linkLabel || "View project"} <ExternalLinkIcon size={14} />
-                    </a>
-                  )}
-                  <button onClick={() => openModal(project)} className="text-sm text-purple-400 hover:text-purple-300">
-                    View Details →
-                  </button>
-                </div>
-              </div>
-            ))}
+      {/* Team Projects */}
+      <section id="team" className="py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-4xl font-bold mb-12 text-center">Team Projects</h3>
+          <div className="grid md:grid-cols-2 gap-8">
+            {teamProjects.map((project, index) => renderProjectCard(project, index))}
           </div>
         </div>
       </section>
 
       {/* Game Jams & Personal Projects */}
-      <section id="personal" className="py-20 px-6">
+      <section id="personal" className="py-20 px-6 bg-slate-900/50">
         <div className="max-w-6xl mx-auto">
           <h3 className="text-4xl font-bold mb-4 text-center">Game Jams & Personal Projects</h3>
           <p className="text-center text-gray-400 mb-12 max-w-2xl mx-auto">
